@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Category Updation Form</h4>
+<!--                    <p class="card-description"> Horizontal form layout </p>-->
+                    <form class="forms-sample" method="post" action="{% url 'update_category' c_id=cat.id %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                      <div class="form-group row">
+                        <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Category Name</label>
+                        <div class="col-sm-9">
+                          <input type="text" class="form-control" id="exampleInputUsername2" value="{{cat.CategoryName}}" name="cname" placeholder="category_name*">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label for="exampleInputEmail2" class="col-sm-3 col-form-label">Description</label>
+                        <div class="col-sm-9">
+                          <input type="text" class="form-control" id="exampleInputEmail2" value="{{cat.Description}}" name="desc" placeholder="descripion*">
+                        </div>
+                      </div>
+
+                         <div class="form-group row">
+                        <label for="exampleInputEmail2" class="col-sm-3 col-form-label">Profile Image</label>
+                        <div class="col-sm-9">
+                            <img src="{{cat.CategoryImage.url}}" width="70" height="60">
+                          <input type="file" class="form-control" id="exampleInputEmail3" name="cimg" placeholder="image*">
+                        </div>
+                      </div>
+
+                      <div class="form-check form-check-flat form-check-primary">
+                        <label class="form-check-label">
+                          <input type="checkbox" class="form-check-input"> Remember me <i class="input-helper"></i></label>
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Update</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+
+
+</body>
+<style>
+/* Center the card */
+.card {
+    max-width: 700px;
+    margin: 40px auto;          /* centers horizontally */
+    border: 1px solid #e0e0e0;  /* clean border */
+    border-radius: 10px;
+    box-shadow: 0 6px 18px grey;
+    background-color: #ffffff;
+}
+
+/* Card body spacing */
+.card-body {
+    padding: 30px;
+}
+
+/* Title styling */
+.card-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Label styling */
+.form-group label {
+    font-weight: 500;
+    color: #444;
+}
+
+/* Input & file fields */
+.form-control {
+    height: 45px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Focus effect */
+.form-control:focus {
+    border-color: #4B49AC;
+    box-shadow: 0 0 0 0.1rem rgba(75, 73, 172, 0.25);
+}
+
+/* Checkbox alignment */
+.form-check {
+    margin: 20px 0;
+}
+
+/* Buttons alignment */
+button[type="submit"],
+.btn-dark {
+    min-width: 120px;
+}
+
+/* Button spacing */
+.btn {
+    margin-right: 10px;
+}
+
+</style>
+
+</html>
+{% endblock %}
+

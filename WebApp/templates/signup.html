@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(
+                rgba(108, 99, 255, 0.5),
+                rgba(168, 85, 247, 0.5)
+            ),
+            url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:380px;
+    background:white;
+    padding:40px 35px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.container h2{
+    margin-bottom:30px;
+    font-weight:600;
+    color:#4b1e6d;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#f1f1f1;
+    outline:none;
+    font-size:14px;
+}
+
+.input-box input::placeholder{
+    color:#555;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#a855f7,#9333ea);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(147, 51, 234, 0.4);
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(147, 51, 234, 0.6);
+}
+
+.divider{
+    margin:25px 0;
+    color:#888;
+    font-size:14px;
+}
+
+.social-icons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.social-icons a{
+    width:45px;
+    height:45px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f5f5f5;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:18px;
+    color:#555;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    transform:scale(1.1);
+}
+
+.signup{
+    font-size:14px;
+}
+
+.signup a{
+    text-decoration:none;
+    color:#9333ea;
+    font-weight:500;
+}
+
+</style>
+</head>
+<body>
+<form method="post" action="{% url 'save_signup' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+<div class="container">
+    <h2>Sign Up</h2>
+
+    <div class="input-box">
+        <input type="text" placeholder="Username" name="uname">
+        <input type="text" placeholder="Email" name="email">
+        <input type="password" placeholder="Password" name="pswd">
+        <input type="password" placeholder="Confirm password" name="cpswd">
+
+
+    </div>
+
+    <div class="input-box">
+    </div>
+
+    <button class="btn">SIGN UP</button><br><br>
+<p>Already have an Account?</p><br>
+    <div class="signup">
+        <a href="{% url 'signin' %}">Sign In</a>
+    </div>
+</div>
+    </form>
+
+</body>
+</html>
