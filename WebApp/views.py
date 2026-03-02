@@ -19,12 +19,15 @@ def home(request,):
                   })
 
 def about(request):
+    categories=CategoryDB.objects.all()
+
     cart_count = 0
     uname = request.session.get('Username')
     if uname:
         cart_count = CartDB.objects.filter(Username=uname).count()
     return render(request,'about.html',
-                  {'cart_count':cart_count})
+                  {'cart_count':cart_count,
+                   'categories': categories})
 
 def products(request):
     products=ProductDB.objects.all()
@@ -71,12 +74,16 @@ def single_product(request,p_id):
                   })
 
 def contact(request):
+    categories=CategoryDB.objects.all()
+
     cart_count = 0
     uname = request.session.get('Username')
     if uname:
         cart_count = CartDB.objects.filter(Username=uname).count()
     return render(request,'contact.html',
-                  {'cart_count':cart_count})
+                  {'cart_count':cart_count,
+                   'categories':    categories
+                                                })
 
 def save_contact(request):
     if request.method=='POST':
